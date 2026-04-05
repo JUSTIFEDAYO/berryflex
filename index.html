@@ -1,0 +1,2247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BERRYFLEX — Official Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg: #080808;
+        --surface: #111111;
+        --surface2: #1a1a1a;
+        --border: #2a2a2a;
+        --accent: #c8ff00;
+        --accent2: #ff3b3b;
+        --text: #f0f0f0;
+        --muted: #666666;
+        --font-display: "Bebas Neue", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+        --font-mono: "Space Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* Custom Cursor */
+      .cursor {
+        width: 10px;
+        height: 10px;
+        background: var(--accent);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s ease;
+        mix-blend-mode: difference;
+      }
+      .cursor-follower {
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        transition: all 0.15s ease;
+        opacity: 0.5;
+        mix-blend-mode: difference;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1.5rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition:
+          background 0.4s,
+          backdrop-filter 0.4s;
+      }
+      nav.scrolled {
+        background: rgba(8, 8, 8, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Hamburger */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 200;
+      }
+      .hamburger span {
+        display: block;
+        width: 26px;
+        height: 1.5px;
+        background: var(--text);
+        transition: all 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 150;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        font-family: var(--font-display);
+        font-size: 3rem;
+        letter-spacing: 0.08em;
+        color: var(--text);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .mobile-menu a:hover {
+        color: var(--accent);
+      }
+
+      /* HERO */
+      #hero {
+        height: 100svh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 4rem 2.5rem;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        /* PLACEHOLDER: Replace with BERRYFLEX hero photo */
+        background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 40%, #111 100%);
+        z-index: 0;
+      }
+      .hero-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(200, 255, 0, 0.015) 2px,
+          rgba(200, 255, 0, 0.015) 4px
+        );
+      }
+      .hero-bg::after {
+        content: "HERO IMAGE PLACEHOLDER\A Replace with high-resolution artist photo";
+        white-space: pre;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.06);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-align: center;
+        pointer-events: none;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(8, 8, 8, 0.95) 0%,
+          rgba(8, 8, 8, 0.3) 60%,
+          transparent 100%
+        );
+        z-index: 1;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .hero-tag {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.25em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .hero-name {
+        font-family: var(--font-display);
+        font-size: clamp(3.5rem, 14vw, 13rem);
+        line-height: 0.88;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        margin-bottom: 2rem;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        color: #000;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.9rem 2rem;
+        text-decoration: none;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(200, 255, 0, 0.3);
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.9rem 2rem;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .hero-socials {
+        position: absolute;
+        right: 2.5rem;
+        bottom: 4rem;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+        align-items: center;
+      }
+      .hero-socials::before {
+        content: "";
+        width: 1px;
+        height: 80px;
+        background: linear-gradient(to bottom, transparent, var(--muted));
+        margin-bottom: 0.5rem;
+      }
+      .hero-socials a {
+        color: var(--muted);
+        font-size: 0.85rem;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+        text-decoration: none;
+      }
+      .hero-socials a:hover {
+        color: var(--accent);
+        transform: scale(1.2);
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 7rem 2.5rem;
+      }
+      .section-label {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        color: var(--accent);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(3rem, 8vw, 7rem);
+        line-height: 0.9;
+        letter-spacing: 0.02em;
+        margin-bottom: 3rem;
+      }
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--border),
+          transparent
+        );
+        margin: 0 2.5rem;
+      }
+
+      /* MARQUEE */
+      .marquee-wrap {
+        overflow: hidden;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        background: var(--surface);
+      }
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 22s linear infinite;
+      }
+      .marquee-item {
+        padding: 0 2.5rem;
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .marquee-item span {
+        color: var(--accent);
+        margin: 0 1rem;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── MUSIC — 3 platforms ── */
+      #music {
+        background: var(--surface);
+      }
+      .player-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .platform-block {
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .platform-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .platform-header i {
+        font-size: 1.1rem;
+      }
+      .platform-header span {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .platform-header.spotify i {
+        color: #1db954;
+      }
+      .platform-header.apple i {
+        color: #fc3c44;
+      }
+      .platform-header.audiomack i {
+        color: #f5a623;
+      }
+
+      .player-embed-area {
+        flex: 1;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        padding: 1.5rem;
+        text-align: center;
+        position: relative;
+      }
+      .player-embed-area::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 18px,
+          rgba(200, 255, 0, 0.025) 18px,
+          rgba(200, 255, 0, 0.025) 19px
+        );
+      }
+      .player-embed-area .plat-icon {
+        font-size: 2rem;
+        opacity: 0.3;
+        position: relative;
+      }
+      .player-embed-area .embed-label {
+        position: relative;
+      }
+      .player-embed-area .embed-note {
+        position: relative;
+        font-size: 0.6rem;
+        opacity: 0.4;
+        margin-top: 0.25rem;
+        line-height: 1.5;
+      }
+
+      /* ── VIDEOS ── */
+      #videos {
+        background: var(--bg);
+      }
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+      .video-item {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .video-item::before {
+        content: attr(data-title);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: var(--text);
+        z-index: 2;
+      }
+      .video-item .thumb-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.75rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+      }
+      .video-item .thumb-placeholder i {
+        font-size: 2.5rem;
+        color: var(--accent);
+        opacity: 0.4;
+      }
+      .play-btn {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+        opacity: 0;
+        background: rgba(200, 255, 0, 0.08);
+        transition: opacity 0.3s;
+      }
+      .play-btn i {
+        font-size: 3rem;
+        color: var(--accent);
+      }
+      .video-item:hover .play-btn {
+        opacity: 1;
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: var(--surface);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .about-photo {
+        aspect-ratio: 3/4;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .about-photo::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--accent);
+      }
+      .about-photo i {
+        font-size: 3rem;
+        color: var(--accent);
+        opacity: 0.25;
+      }
+      .about-text .lead {
+        font-size: 1.15rem;
+        line-height: 1.75;
+        color: var(--text);
+        margin-bottom: 1.75rem;
+        font-weight: 300;
+      }
+      .about-text p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+        border-top: 1px solid var(--border);
+        padding-top: 2.5rem;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 3rem;
+        line-height: 1;
+        color: var(--accent);
+      }
+      .stat-label {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-top: 0.3rem;
+      }
+
+      /* ── DISCOGRAPHY ── */
+      #discography {
+        background: var(--bg);
+      }
+
+      .album-spotlight {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        border: 1px solid var(--border);
+        padding: 2rem;
+        background: var(--surface);
+        margin-bottom: 3.5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .album-spotlight::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(200, 255, 0, 0.04) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .album-art {
+        aspect-ratio: 1;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+      }
+      .album-art i {
+        font-size: 2.5rem;
+        opacity: 0.2;
+      }
+      .album-badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: rgba(200, 255, 0, 0.06);
+        margin-bottom: 1rem;
+      }
+      .album-name {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 4rem);
+        line-height: 1;
+        letter-spacing: 0.02em;
+        margin-bottom: 0.5rem;
+      }
+      .album-year {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+      }
+      .album-desc {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+        max-width: 500px;
+      }
+      .album-listen-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .listen-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .listen-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .listen-btn i {
+        font-size: 0.9rem;
+      }
+      .listen-btn.spotify i {
+        color: #1db954;
+      }
+      .listen-btn.apple i {
+        color: #fc3c44;
+      }
+      .listen-btn.audiomack i {
+        color: #f5a623;
+      }
+
+      .singles-header {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .singles-header h3 {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        letter-spacing: 0.05em;
+        color: var(--text);
+      }
+      .singles-count {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 0.3rem 0.7rem;
+      }
+
+      .singles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1.25rem;
+      }
+      .single-item {
+        cursor: pointer;
+      }
+      .single-cover {
+        aspect-ratio: 1;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.4rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.06em;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.3s;
+      }
+      .single-cover i {
+        font-size: 1.5rem;
+        opacity: 0.18;
+      }
+      .single-item:hover .single-cover {
+        border-color: var(--accent);
+      }
+      .single-cover .hover-play {
+        position: absolute;
+        inset: 0;
+        background: rgba(200, 255, 0, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .single-cover .hover-play i {
+        font-size: 2rem;
+        color: var(--accent);
+        opacity: 1;
+      }
+      .single-item:hover .hover-play {
+        opacity: 1;
+      }
+      .single-title {
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .single-meta {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-top: 0.15rem;
+      }
+
+      /* ── GALLERY ── */
+      #gallery {
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .gallery-carousel {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding-bottom: 1.5rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent) transparent;
+        cursor: grab;
+      }
+      .gallery-carousel:active {
+        cursor: grabbing;
+      }
+      .gallery-item {
+        flex: 0 0 auto;
+        width: 280px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        position: relative;
+      }
+      .gallery-item:nth-child(2n) {
+        margin-top: 2.5rem;
+      }
+      .gallery-item:nth-child(3n) {
+        width: 350px;
+      }
+      .gallery-item-inner {
+        height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        position: relative;
+      }
+      .gallery-item-inner i {
+        font-size: 2rem;
+        opacity: 0.18;
+      }
+      .gallery-item-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(200, 255, 0, 0.05);
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 1rem;
+      }
+      .gallery-item:hover .gallery-item-overlay {
+        opacity: 1;
+      }
+      .gallery-caption {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--bg);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1px;
+        border: 1px solid var(--border);
+      }
+      .service-card {
+        padding: 2.5rem;
+        border: 1px solid transparent;
+        background: var(--surface);
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+        cursor: default;
+      }
+      .service-card:hover {
+        background: var(--surface2);
+        border-color: var(--accent);
+      }
+      .service-icon {
+        font-size: 1.5rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+      }
+      .service-title {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        letter-spacing: 0.03em;
+        color: var(--text);
+        margin-bottom: 0.75rem;
+      }
+      .service-desc {
+        font-size: 0.9rem;
+        line-height: 1.75;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+      }
+      .service-price {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--surface);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 6rem;
+        align-items: start;
+      }
+      .contact-info p {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 2.5rem;
+      }
+      .contact-detail {
+        margin-bottom: 1.2rem;
+      }
+      .contact-detail-label {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+      .contact-detail-value {
+        font-size: 0.95rem;
+        color: var(--text);
+      }
+      .social-row {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+        flex-wrap: wrap;
+      }
+      .social-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .social-pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .form-field {
+        margin-bottom: 1.5rem;
+      }
+      .form-label {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .form-input,
+      .form-textarea,
+      .form-select {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        padding: 0.85rem 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+        -webkit-appearance: none;
+      }
+      .form-select {
+        cursor: pointer;
+      }
+      .form-input:focus,
+      .form-textarea:focus,
+      .form-select:focus {
+        border-color: var(--accent);
+      }
+      .form-textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+      .footer-copy {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      /* FADE-UP */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .fade-up.delay-1 {
+        transition-delay: 0.1s;
+      }
+      .fade-up.delay-2 {
+        transition-delay: 0.2s;
+      }
+      .fade-up.delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        body {
+          cursor: auto;
+        }
+        .cursor,
+        .cursor-follower {
+          display: none;
+        }
+        nav {
+          padding: 1.25rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        section {
+          padding: 5rem 1.5rem;
+        }
+        .hero-name {
+          font-size: clamp(3rem, 18vw, 6.5rem);
+        }
+        .hero-socials {
+          display: none;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .about-photo {
+          max-height: 420px;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        .about-stats {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        footer {
+          flex-direction: column;
+          text-align: center;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .player-grid {
+          grid-template-columns: 1fr;
+        }
+        .album-spotlight {
+          grid-template-columns: 1fr;
+        }
+        .album-art {
+          max-width: 200px;
+        }
+        .singles-grid {
+          grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <a href="#hero" class="nav-logo">BERRYFLEX</a>
+      <ul class="nav-links">
+        <li><a href="#music">Music</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#discography">Discography</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#services">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#music" onclick="toggleMenu()">Music</a>
+      <a href="#videos" onclick="toggleMenu()">Videos</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#discography" onclick="toggleMenu()">Discography</a>
+      <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+      <a href="#services" onclick="toggleMenu()">Booking</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- ══════════════ 1. HERO ══════════════ -->
+    <section id="hero">
+      <div class="hero-bg">
+        <img src="images/heroimg.jpg" alt="berryflex" />
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-socials">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+      <div class="hero-content">
+        <p class="hero-tag">— New Single Out Now</p>
+        <h1 class="hero-name">BERRYFLEX</h1>
+        <div class="hero-actions">
+          <a href="#music" class="btn-primary"
+            ><i class="fas fa-play"></i> Listen Now</a
+          >
+          <a href="#discography" class="btn-ghost"
+            ><i class="fas fa-compact-disc"></i> Discography</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          BERRYFLEX <span>✦</span> OFFICIAL SITE <span>✦</span> NEW ALBUM OUT
+          NOW <span>✦</span> 25 SINGLES <span>✦</span> STREAM EVERYWHERE
+          <span>✦</span>
+        </div>
+        <div class="marquee-item">
+          BERRYFLEX <span>✦</span> OFFICIAL SITE <span>✦</span> NEW ALBUM OUT
+          NOW <span>✦</span> 25 SINGLES <span>✦</span> STREAM EVERYWHERE
+          <span>✦</span>
+        </div>
+        <div class="marquee-item">
+          BERRYFLEX <span>✦</span> OFFICIAL SITE <span>✦</span> NEW ALBUM OUT
+          NOW <span>✦</span> 25 SINGLES <span>✦</span> STREAM EVERYWHERE
+          <span>✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 2. MUSIC ══════════════ -->
+    <section id="music">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">02 — Stream</p>
+        <h2 class="section-title fade-up delay-1">Listen<br />Now</h2>
+
+        <div class="player-grid">
+          <!-- SPOTIFY -->
+          <div class="platform-block fade-up delay-1">
+            <div class="platform-header spotify">
+              <i class="fab fa-spotify"></i>
+              <span>Spotify</span>
+            </div>
+            <div class="player-embed-area">
+              <!--
+              PLACEHOLDER — SPOTIFY
+              Replace everything inside this comment with:
+              <iframe style="border-radius:0" src="https://open.spotify.com/embed/track/YOUR_TRACK_ID?utm_source=generator"
+                width="100%" height="200" frameBorder="0" allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            -->
+              <i class="fab fa-spotify plat-icon" style="color: #1db954"></i>
+              <span class="embed-label">SPOTIFY PLAYER</span>
+              <span class="embed-note"
+                ><iframe
+                  data-testid="embed-iframe"
+                  style="border-radius: 12px"
+                  src="https://open.spotify.com/embed/track/5QMoWyH08Lo3dbm7vIMRIN?utm_source=generator"
+                  width="100%"
+                  height="352"
+                  frameborder="0"
+                  allowfullscreen=""
+                  allow="
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    fullscreen;
+                    picture-in-picture;
+                  "
+                  loading="lazy"
+                ></iframe
+              ></span>
+            </div>
+          </div>
+
+          <!-- APPLE MUSIC -->
+          <div class="platform-block fade-up delay-2">
+            <div class="platform-header apple">
+              <i class="fab fa-apple"></i>
+              <span>Apple Music</span>
+            </div>
+            <div class="player-embed-area">
+              <!--
+              PLACEHOLDER — APPLE MUSIC
+              Replace everything inside this comment with:
+              <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+                frameborder="0" height="175"
+                style="width:100%;overflow:hidden;background:transparent;"
+                sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                src="https://embed.music.apple.com/us/album/YOUR_ALBUM_OR_TRACK_ID"></iframe>
+            -->
+              <i class="fab fa-apple plat-icon" style="color: #fc3c44"></i>
+              <span class="embed-label">APPLE MUSIC PLAYER</span>
+              <span class="embed-note"
+                ><iframe
+                  allow="
+                    autoplay *;
+                    encrypted-media *;
+                    fullscreen *;
+                    clipboard-write;
+                  "
+                  frameborder="0"
+                  height="450"
+                  style="
+                    width: 100%;
+                    max-width: 660px;
+                    overflow: hidden;
+                    border-radius: 10px;
+                  "
+                  sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+                  src="https://embed.music.apple.com/us/album/2018-single/1749355716"
+                ></iframe
+              ></span>
+            </div>
+          </div>
+
+          <!-- AUDIOMACK -->
+          <div class="platform-block fade-up delay-3">
+            <div class="platform-header audiomack">
+              <i class="fas fa-music"></i>
+              <span>Audiomack</span>
+            </div>
+            <div class="player-embed-area">
+              <!--
+              PLACEHOLDER — AUDIOMACK
+              Replace everything inside this comment with:
+              <iframe src="https://audiomack.com/embed/YOUR_ARTIST/song/YOUR_TRACK?background=1&color=%23c8ff00"
+                frameborder="0" scrolling="no" width="100%" height="200"
+                allow="encrypted-media"></iframe>
+            -->
+              <i class="fas fa-music plat-icon" style="color: #f5a623"></i>
+              <span class="embed-label">AUDIOMACK PLAYER</span>
+              <span class="embed-note"
+                ><iframe
+                  src="https://audiomack.com//embed/berryflex01/song/askamaya-freestyle"
+                  scrolling="no"
+                  width="100%"
+                  height="252"
+                  frameborder="0"
+                  title="Askamaya Freestyle"
+                ></iframe
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 3. VIDEOS ══════════════ -->
+    <section id="videos">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">03 — Visual</p>
+        <h2 class="section-title fade-up delay-1">Music<br />Videos</h2>
+        <div class="video-grid">
+          <!-- PLACEHOLDER: Replace each block with a YouTube/Vimeo iframe -->
+          <div
+            class="video-item fade-up delay-1"
+            data-title="blessing Video — Official"
+          >
+            <div class="thumb-placeholder">
+              <i class="fab fa-youtube"></i>
+              <span>VIDEO PLACEHOLDER</span>
+              <span style="font-size: 0.6rem; opacity: 0.5"
+                ><iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/kyVwkmbCY3Y?si=kMiz1WVEu-8UgbTl&amp;start=9"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe
+              ></span>
+            </div>
+            <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+          <div class="video-item fade-up delay-2" data-title="2018 — Official">
+            <div class="thumb-placeholder">
+              <i class="fab fa-youtube"></i>
+              <span>VIDEO PLACEHOLDER</span>
+              <span style="font-size: 0.6rem; opacity: 0.5"
+                ><iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/LECa2ZC5CuY?si=adCuT8JozAVef66D"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe
+              ></span>
+            </div>
+            <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+          <div
+            class="video-item fade-up delay-3"
+            data-title="sleepless nights — Official"
+          >
+            <div class="thumb-placeholder">
+              <i class="fab fa-youtube"></i>
+              <span>VIDEO PLACEHOLDER</span>
+              <span style="font-size: 0.6rem; opacity: 0.5"
+                ><iframe
+                  width="560"
+                  height="315"
+                  src="https://www.youtube.com/embed/5sP4oIYgD2g?si=tg2o2eSyJN0uHRl0&amp;start=9"
+                  title="YouTube video player"
+                  frameborder="0"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe
+              ></span>
+            </div>
+            <div class="play-btn"><i class="fas fa-play-circle"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 4. ABOUT ══════════════ -->
+    <section id="about">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">04 — Story</p>
+        <div class="about-grid">
+          <div class="about-photo fade-up delay-1">
+            <!-- PLACEHOLDER: Replace with BERRYFLEX portrait -->
+            <!-- <img src="artist-portrait.jpg" alt="BERRYFLEX" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"> -->
+            <i class="fas fa-user"></i>
+            <span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              >ARTIST PORTRAIT<br />PLACEHOLDER</span
+            >
+            <span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.55rem;
+                opacity: 0.9;
+              "
+              ><img src="images/storyimage.jpg" alt=""></span
+            >
+          </div>
+          <div class="about-text fade-up delay-2">
+            <h2 class="section-title" style="margin-bottom: 1.5rem">
+              About<br />BERRYFLEX
+            </h2>
+            <p class="lead">
+              BERRYFLEX is a force of sonic nature — an artist who defies genre,
+              bends expectation, and turns raw emotion into music that moves.
+            </p>
+            <p>
+              Rooted in a sound that blends Afrobeats, hip-hop, and alternative
+              R&amp;B, BERRYFLEX grew up translating life's highs and lows into
+              rhythm and melody. From early bedroom recordings to full studio
+              sessions, the journey has always been about authenticity first,
+              audience second.
+            </p>
+            <p>
+              With 25 singles that chart emotions across the full human spectrum
+              and a debut album that crystallized a unique artistic vision,
+              BERRYFLEX continues to grow a global audience that connects deeply
+              with every drop.
+            </p>
+            <p>
+              The music is just the beginning. BERRYFLEX is a movement —
+              building culture one track at a time.
+            </p>
+            <div class="about-stats">
+              <div class="stat-item">
+                <div class="stat-num">25</div>
+                <div class="stat-label">Singles</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">1</div>
+                <div class="stat-label">Album</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Videos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 5. DISCOGRAPHY ══════════════ -->
+    <section id="discography">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">05 — Catalogue</p>
+        <h2 class="section-title fade-up delay-1">Discography</h2>
+
+        <!-- ── ALBUM SPOTLIGHT ── -->
+        <div class="album-spotlight fade-up delay-2">
+          <div class="album-art">
+            <!-- PLACEHOLDER: Replace with album cover art -->
+            <!-- <img src="images/albulmcover.jpg" alt="BERRYFLEX Album" style="width:100%;height:100%;object-fit:cover;"> -->
+            <i class="fas fa-record-vinyl"></i>
+            <span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--muted);
+              "
+              ><img src="images/albulmcover.jpg" alt=""></span
+            >
+          </div>
+          <div class="album-info">
+            <div class="album-badge">Album</div>
+            <div class="album-name">Album Title Here</div>
+            <div class="album-year">2024 · Full-Length Album</div>
+            <p class="album-desc">
+              <!-- PLACEHOLDER: Replace with your album description -->
+              BERRYFLEX's debut album — a cohesive body of work that brings
+              together every sonic thread into one unforgettable listening
+              experience. Featuring top-tier production and lyrics that cut
+              deep.
+            </p>
+            <div class="album-listen-row">
+              <a href="https://open.spotify.com/album/6MYDHLRMvqTvbUjDoICpBY?si=D_uCBvY5QEaq5QVXpfjqrg" class="listen-btn spotify"
+                ><i class="fab fa-spotify"></i> Spotify</a
+              >
+              <a href="https://music.apple.com/us/album/trench-daises-ep/1764344237" class="listen-btn apple"
+                ><i class="fab fa-apple"></i> Apple Music</a
+              >
+              <a href="https://audiomack.com/berryflex01/album/trench-daises" class="listen-btn audiomack"
+                ><i class="fas fa-music"></i> Audiomack</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 25 SINGLES ── -->
+        <div class="singles-header fade-up">
+          <h3>Singles</h3>
+          <span class="singles-count">25 Releases</span>
+        </div>
+        <div class="singles-grid">
+          <!-- PLACEHOLDER: For each single, replace .single-cover content with:
+             <img src="single-XX.jpg" alt="Single Title" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+             and update .single-title / .single-meta text with real data -->
+
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 01</div>
+            <div class="single-meta">2024 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 02</div>
+            <div class="single-meta">2024 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 03</div>
+            <div class="single-meta">2024 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 04</div>
+            <div class="single-meta">2024 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 05</div>
+            <div class="single-meta">2023 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 06</div>
+            <div class="single-meta">2023 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 07</div>
+            <div class="single-meta">2023 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 08</div>
+            <div class="single-meta">2023 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 09</div>
+            <div class="single-meta">2023 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 10</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 11</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 12</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 13</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 14</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 15</div>
+            <div class="single-meta">2022 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 16</div>
+            <div class="single-meta">2021 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 17</div>
+            <div class="single-meta">2021 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 18</div>
+            <div class="single-meta">2021 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 19</div>
+            <div class="single-meta">2021 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 20</div>
+            <div class="single-meta">2021 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 21</div>
+            <div class="single-meta">2020 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 22</div>
+            <div class="single-meta">2020 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-2">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 23</div>
+            <div class="single-meta">2020 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-3">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 24</div>
+            <div class="single-meta">2019 · Single</div>
+          </div>
+          <div class="single-item fade-up delay-1">
+            <div class="single-cover">
+              <i class="fas fa-music"></i><span>ARTWORK</span>
+              <div class="hover-play"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="single-title">Single Title 25</div>
+            <div class="single-meta">2019 · Single</div>
+          </div>
+        </div>
+        <!-- /singles-grid -->
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 6. GALLERY ══════════════ -->
+    <section id="gallery" style="padding-bottom: 2rem">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">06 — Visual</p>
+        <h2 class="section-title fade-up delay-1">Gallery</h2>
+      </div>
+      <!-- PLACEHOLDER: Replace each .gallery-item-inner with an <img> tag -->
+      <div class="gallery-carousel" id="galleryCarousel">
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/gallery1.jpg" alt="berryflex with oladips"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">shot with oladips· 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/gallery3.jpg" alt="Shot with boymuller X berryflex X producer"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">studio shot · 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/gallery2.jpg" alt="studio session"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">studio session · 2025</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/gallery4.jpg" alt="normal berryflex shot"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">flexing</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/heroimg.jpg" alt="Editorial shot"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">Editorial</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/storyimage.jpg" alt="Lifestyle shot"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">Lifestyle</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-item-inner">
+            <i class="fas fa-camera"></i
+            ><span
+              style="
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                letter-spacing: 0.1em;
+                color: var(--muted);
+              "
+              ><img src="images/gallery1.jpg" alt="Promo shot"></span
+            >
+            <div class="gallery-item-overlay">
+              <span class="gallery-caption">Promo Shot · 2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 7. SERVICES ══════════════ -->
+    <section id="services">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">07 — Work Together</p>
+        <h2 class="section-title fade-up delay-1">
+          Services &amp;<br />Booking
+        </h2>
+        <div class="services-grid">
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon">
+              <i class="fas fa-microphone-lines"></i>
+            </div>
+            <div class="service-title">Featured Verse</div>
+            <p class="service-desc">
+              Add BERRYFLEX's signature sound to your project. Available for
+              select feature collaborations across Afrobeats, hip-hop, R&amp;B,
+              and alternative.
+            </p>
+            <div class="service-price">→ Inquire for rates</div>
+          </div>
+          <div class="service-card fade-up delay-2">
+            <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+            <div class="service-title">Songwriting</div>
+            <p class="service-desc">
+              Creative pen available for co-writes, placements, and bespoke
+              compositions. Works across genres and formats — from singles to
+              full projects.
+            </p>
+            <div class="service-price">→ Inquire for rates</div>
+          </div>
+          <div class="service-card fade-up delay-3">
+            <div class="service-icon"><i class="fas fa-star"></i></div>
+            <div class="service-title">Live Performance</div>
+            <p class="service-desc">
+              Full live show or DJ set available for festivals, private events,
+              brand activations, and corporate residencies across Africa and
+              beyond.
+            </p>
+            <div class="service-price">→ Inquire for rates</div>
+          </div>
+          <div class="service-card fade-up delay-1">
+            <div class="service-icon"><i class="fas fa-sliders"></i></div>
+            <div class="service-title">Production</div>
+            <p class="service-desc">
+              Bespoke beat production and executive production services. From
+              single records to full album direction with a clear sonic
+              narrative.
+            </p>
+            <div class="service-price">→ Inquire for rates</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════════ 8. CONTACT ══════════════ -->
+    <section id="contact">
+      <div class="max-w-6xl mx-auto">
+        <p class="section-label fade-up">08 — Connect</p>
+        <h2 class="section-title fade-up delay-1">Contact</h2>
+        <div class="contact-grid">
+          <div class="contact-info fade-up delay-1">
+            <p>
+              For bookings, press inquiries, collaborations, and general
+              questions — reach out using the form or the contact details below.
+            </p>
+            <div class="contact-detail">
+              <div class="contact-detail-label">General Inquiries</div>
+              <div class="contact-detail-value">
+                berryflexofficial@gmail.com
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-label">Booking &amp; Management</div>
+              <div class="contact-detail-value">
+                berryflexofficial@gmail.com
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-label">Press &amp; Media</div>
+              <div class="contact-detail-value">
+                berryflexofficial@gmail.com
+              </div>
+            </div>
+            <div class="social-row">
+              <a href="#" class="social-pill"
+                ><i class="fab fa-instagram"></i> Instagram</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fab fa-x-twitter"></i> Twitter</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fab fa-spotify"></i> Spotify</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fab fa-youtube"></i> YouTube</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fab fa-tiktok"></i> TikTok</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fab fa-apple"></]i> Apple Music</a
+              >
+              <a href="#" class="social-pill"
+                ><i class="fas fa-music"></i> Audiomack</a
+              >
+            </div>
+          </div>
+          <div class="fade-up delay-2">
+            <div class="form-field">
+              <label class="form-label">Your Name</label>
+              <input
+                type="text"
+                class="form-input"
+                placeholder="First &amp; Last Name"
+              />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-input"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Inquiry Type</label>
+              <select class="form-select">
+                <option value="">— Select type —</option>
+                <option>Booking / Live Performance</option>
+                <option>Collaboration / Feature</option>
+                <option>Press / Media</option>
+                <option>Songwriting / Production</option>
+                <option>General Question</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Message</label>
+              <textarea
+                class="form-textarea"
+                placeholder="Tell us about your project or inquiry..."
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="btn-primary"
+              style="width: 100%; justify-content: center"
+            >
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">BERRYFLEX</div>
+      <div class="footer-copy">© 2025 BERRYFLEX. All Rights Reserved.</div>
+      <div style="display: flex; gap: 1.5rem">
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fab fa-x-twitter"></i
+        ></a>
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fab fa-spotify"></i
+        ></a>
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fab fa-youtube"></i
+        ></a>
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fab fa-tiktok"></i
+        ></a>
+        <a
+          href="#"
+          style="
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
+          "
+          onmouseover="this.style.color = 'var(--accent)'"
+          onmouseout="this.style.color = 'var(--muted)'"
+          ><i class="fas fa-music"></i
+        ></a>
+      </div>
+    </footer>
+
+    <script>
+      // ── Custom Cursor ──
+      const cursor = document.getElementById("cursor");
+      const follower = document.getElementById("cursorFollower");
+      let mx = 0,
+        my = 0,
+        fx = 0,
+        fy = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+      });
+      function animFollower() {
+        fx += (mx - fx) * 0.12;
+        fy += (my - fy) * 0.12;
+        follower.style.transform = `translate(${fx - 19}px, ${fy - 19}px)`;
+        requestAnimationFrame(animFollower);
+      }
+      animFollower();
+
+      // ── Navbar scroll ──
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      // ── Mobile Menu ──
+      function toggleMenu() {
+        document.getElementById("hamburger").classList.toggle("open");
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+      // ── Fade-up on scroll ──
+      const fadeEls = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      fadeEls.forEach((el) => observer.observe(el));
+
+      // ── Gallery drag scroll ──
+      const carousel = document.getElementById("galleryCarousel");
+      let isDown = false,
+        startX,
+        scrollLeft;
+      carousel.addEventListener("mousedown", (e) => {
+        isDown = true;
+        carousel.style.cursor = "grabbing";
+        startX = e.pageX - carousel.offsetLeft;
+        scrollLeft = carousel.scrollLeft;
+      });
+      carousel.addEventListener("mouseleave", () => {
+        isDown = false;
+        carousel.style.cursor = "grab";
+      });
+      carousel.addEventListener("mouseup", () => {
+        isDown = false;
+        carousel.style.cursor = "grab";
+      });
+      carousel.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        carousel.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      });
+
+      // ── Hero letter animation ──
+      const heroName = document.querySelector(".hero-name");
+      heroName.innerHTML = heroName.textContent
+        .split("")
+        .map(
+          (ch, i) =>
+            `<span style="display:inline-block;opacity:0;transform:translateY(40px);animation:heroLetter 0.6s ${0.05 * i + 0.3}s forwards ease;">${ch === " " ? "&nbsp;" : ch}</span>`,
+        )
+        .join("");
+      const animStyle = document.createElement("style");
+      animStyle.textContent = `@keyframes heroLetter { to { opacity:1; transform:translateY(0); } }`;
+      document.head.appendChild(animStyle);
+    </script>
+  </body>
+</html>
